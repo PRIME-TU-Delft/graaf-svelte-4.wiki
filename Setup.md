@@ -1,6 +1,5 @@
 # Requirements
-- Node.js
-- One of the *many* node package managers, [pnpm](https://pnpm.io) is recommended
+- [Bun runtime](https://bun.sh/)
 - A [PostgreSQL](https://www.postgresql.org) database
   - An easy way to throw up a quick database is using a Docker/[Podman](https://podman.io), but you can also install it systemwide
 
@@ -14,12 +13,11 @@ DATABASE_URL="postgresql://user:password@localhost:5432/dbname?schema=public"
 
 Then install the dependencies, generate prisma's client code, and run the migrations:
 ```sh
-pnpm install
-pnpm prisma generate
-pnpm prisma migrate deploy
+bun install
+bun orm migrate:up
 ```
 
 Finally, you can start a local development server with:
 ```sh
-pnpm dev
+bun dev
 ```
