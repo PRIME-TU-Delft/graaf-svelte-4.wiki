@@ -7,11 +7,9 @@
 # Setup
 First: clone the repo, create a Postgres database, and add a `.env` file in the following format to your project root:
 ```
-
 DATABASE_URL="postgresql://user:password@localhost:5432/dbname?schema=public"
 DATABASE_NAME="dbname"
 DEBUG=true
-
 ```
 
 Then install the dependencies, generate prisma's client code, and run the migrations:
