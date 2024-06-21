@@ -14,7 +14,8 @@ DATABASE_URL="postgresql://user:password@localhost:5432/dbname?schema=public"
 Then install the dependencies, generate prisma's client code, and run the migrations:
 ```sh
 bun install
-bun orm migrate:up
+npx prisma migrate deploy
+npx prisma generate
 ```
 
 Finally, you can start a local development server with:
