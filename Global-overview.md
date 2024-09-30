@@ -11,7 +11,7 @@ Course contributors can also create `Links`, that can be embedded in services li
 
 Users, Programs, Courses, Graphs, Links, Domains, Subjects, Relations, and Lectures are the central entities around which the entire application revolves.
 
-> <span style="color:green">Note</span> — Relations are a strictly clientside entity. They are created and maintained from the parents and children of Domains and Subjects, by their relevant Controllers. There are no "Relation" entities in the database.
+> **Note** — Relations are a strictly clientside entity. They are created and maintained from the parents and children of Domains and Subjects, by their relevant Controllers. There are no "Relation" entities in the database.
 
 ## Clientside
 
