@@ -20,8 +20,8 @@ Each entity has a clientside `Controller` that  represents their state, and impl
 
 > **Important** — All API calls should be contained to these Controller objects, to ensure their state remains synchronised with the server
 
-### D3 Controllers
-The visualisation of the Graphs is done using [D3.js](https://d3js.org), a well known data visualisation library in Javascript. In order to define their behaviour, Graphs, Domains, Subjects, Relations, and Lectures each have their own dedicated `D3Controller`. A reference to their respective entity Controller lives inside these D3Controllers. 
+### SVG Controllers
+The visualisation of the Graphs is done using [D3.js](https://d3js.org), a well known data visualisation library in Javascript. In order to define their behaviour, Graphs, Domains, Subjects, Relations, and Lectures each have their own dedicated `SVGController`. A reference to their respective entity Controller lives inside these SVGControllers. 
 
 ## API
 All server interactions happen through the API. This includes the creation, deletion, editing, and requesting of entities. As only POJO's _(Plain Old Javascript Objects)_ can be attached to API requests, DTO's _(Data Transfer Objects)_ need to be defined for each relevant entity. When an API call is made by an entity Controller, that controller "reduces" itself to a DTO, which can be attached to the request. When the server has to respond with entity data, it uses a similar proces to reduce itself to a DTO. When recieved by the client, it can "revive" itself back into a fully fledged Controller.
