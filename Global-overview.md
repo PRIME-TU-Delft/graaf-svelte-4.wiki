@@ -24,31 +24,43 @@ Each entity has a clientside `Controller` that  represents their state, and impl
 The visualisation of the Graphs is done using [D3.js](https://d3js.org), a well known data visualisation library in Javascript. In order to define their behaviour, Graphs, Domains, Subjects, Relations, and Lectures each have their own dedicated `SVGController`. A reference to their respective entity Controller lives inside these SVGControllers. 
 
 ## API
-All server interactions happen through the API. This includes the creation, deletion, editing, and requesting of entities. As only POJO's _(Plain Old Javascript Objects)_ can be attached to API requests, DTO's _(Data Transfer Objects)_ need to be defined for each relevant entity. When an API call is made by an entity Controller, that controller "reduces" itself to a DTO, which can be attached to the request. When the server has to respond with entity data, it uses a similar proces to reduce itself to a DTO. When recieved by the client, it can "revive" itself back into a fully fledged Controller.
+All server interactions happen through the API. This includes the creation, deletion, editing, and requesting of entities. As only POJO's _(Plain Old Javascript Objects)_ can be attached to API requests, DTO's _(Data Transfer Objects)_ need to be defined for each relevant entity. When an API call is made by an entity Controller, that controller "reduces" itself to a DTO, which can be attached to the request. When the server has to respond with entity data, it uses a similar proces to reduce itself to a DTO. When recieved by the client, it can "revive" itself back into a Controller.
 
-> **Note** — Not every Controller can revive itself from a DTO. This is because Controllers contain references to other Controllers, turtles all the way down _(eg. a Domain contains references to all of its parents and children)_. In order to properly revive these you need way more data than usually necissary, creating overhead.
->
-> Currently, only Programs, Courses, and Graphs can be revived.
+Some Controllers are revived to be "lazy", this means any references they might have to other Controllers are unavailable _(eg. All Users, Graphs and Links associated to a Course)_. They can be "unlazified", which will call the API to get the remaining data. This is done so higher level entities like Programs, Courses, and Graphs don't always have to revive all of their related Controllers, reducing overhead.
+
+> **Warning** — When entities get revived and unlazified seperately from one another, their state will not match! It is recommended to **never** have two concurrent, non-lazy entities in the same environment.
 
 ### Endpoints
 The API has the following endpoints:
 
+- api/course
+  - **PUT** — update Course  
+    @param `SerializedCourse`
+  - api/course/[id]
+    - **DELETE** — delete Course
+    - api/course/[id]/graph
+      - **GET** — request all Graphs related to this course  
+        @returns `SerializedGraph[]`
 - api/graph
   - **PUT** — update Graph  
     @param `SerializedGraph`  
   - api/graph/[id]
-    - **GET** — retrieve a Graph by its ID  
-      @returns `SerializedGraph`
     - **DELETE** — delete Graph  
     - api/graph/[id]/domain
       - **POST** — create Domain in graph  
-        @returns `SerializedDomain`  
+        @returns `SerializedDomain`
+      - **GET** — request all Domains related to this Graph  
+        @returns `SerializedDomain[]`
     - api/graph/[id]/subject
       - **POST** — create Subject in graph  
-        @returns `SerializedSubject`  
+        @returns `SerializedSubject`
+      - **GET** — request all Subjects related to this Graph  
+        @returns `SerializedSubject[]`
     - api/graph/[id]/lecture
       - **POST** — create Lecture in graph  
-        @returns `SerializedLecture`  
+        @returns `SerializedLecture`
+      - **GET** — request all Lectures related to this Graph  
+        @returns `SerializedLecture[]`  
 - api/domain
   - **PUT** — update Domain  
     @param `SerializedDomain`  
