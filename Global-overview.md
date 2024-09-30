@@ -28,7 +28,7 @@ All server interactions happen through the API. This includes the creation, dele
 
 Some Controllers are revived to be "lazy", this means any references they might have to other Controllers are unavailable _(eg. All Users, Graphs and Links associated to a Course)_. They can be "unlazified", which will call the API to get the remaining data. This is done so higher level entities like Programs, Courses, and Graphs don't always have to revive all of their related Controllers, reducing overhead.
 
-> **Warning** — When entities get revived and unlazified seperately from one another, their state **will not match**! It is recommended to **never** have two concurrent, non-lazy entities in the same environment.
+> **Warning** — When entities get revived and/or unlazified seperately from one another, their state **will not match**! It is recommended to **never** have two concurrent, non-lazy entities in the same environment.
 
 ### Endpoints
 The API has the following endpoints:
