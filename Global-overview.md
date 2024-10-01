@@ -36,6 +36,8 @@ The API has the following endpoints:
 - api/course
   - **PUT** — update Course  
     @param `SerializedCourse`
+  - **GET** — request all Courses  
+    @returns `SerializedCourse[]`
   - api/course/[id]
     - **DELETE** — delete Course
     - api/course/[id]/graph
