@@ -8,15 +8,20 @@
 First: clone the repo, create a Postgres database, and add a `.env` file in the following format to your project root:
 ```
 DATABASE_URL="postgresql://user:password@localhost:5432/dbname?schema=public"
-DATABASE_NAME="dbname"
 DEBUG=true
+
+SURFCONEXT_ISSUER="https://connect.test.surfconext.nl"
+SURFCONEXT_CLIENT_ID="beta.prime-applets.ewi.tudelft.nl"
+SURFCONEXT_CLIENT_SECRET="xxx"
 ```
+
+And generate an Auth.js secret by running `pnpx auth secret`.
 
 Then install the dependencies, generate prisma's client code, and run the migrations:
 ```sh
 pnpm install
-npx prisma migrate deploy
-npx prisma generate
+pnpx prisma generate
+pnpx prisma migrate deploy
 ```
 
 Finally, you can start a local development server with:
