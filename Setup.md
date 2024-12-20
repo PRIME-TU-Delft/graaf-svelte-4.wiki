@@ -1,6 +1,8 @@
 # Requirements
 - A [PostgreSQL](https://www.postgresql.org) database
-  - An easy way to throw up a quick database is using a Docker/[Podman](https://podman.io), but you can also install it systemwide
+  - An easy way to throw up a quick database is using a Docker/[Podman](https://podman.io), but you can also install it systemwide.
+
+Note by Beryl: You can use either Docker or Podman but do not use both.
 
 ## Docker
 ```
