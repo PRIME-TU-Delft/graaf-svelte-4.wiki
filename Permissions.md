@@ -12,7 +12,8 @@ The following are the current roles and their permissions. Fields with a questio
 | Viewing program courses        |      x     |       x       |        x       |       x      |       x       |   x   |    (?)   |
 | **Courses**                    |            |               |                |              |               |       |          |
 | Creating courses               |      x     |       x       |        x       |              |               |       |          |
-| Deleting courses               |      x     |       x       |        x       |       x      |               |       |          |
+| Deleting courses               |      x     |       x       |        x       |      (?)     |               |       |          |
+| Archiving courses              |      x     |       x       |        x       |       x      |               |       |          |
 | Managing course permissions    |      x     |       x       |        x       |       x      |               |       |          |
 | Managing course attributes     |      x     |       x       |        x       |       x      |               |       |          |
 | Creating/deleting graphs       |      x     |       x       |        x       |       x      |      (?)      |       |          |
