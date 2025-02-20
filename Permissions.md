@@ -1,8 +1,9 @@
 The following are the current roles and their permissions. Fields with a question mark are uncertain.
 
 
-| **Programs**                   | Superadmin | Program admin | Program editor | Course admin | Course editor |  User | Stranger |
+|                                | Superadmin | Program admin | Program editor | Course admin | Course editor |  User | Stranger |
 |--------------------------------|:----------:|:-------------:|:--------------:|:------------:|:-------------:|:-----:|:--------:|
+| **Programs**                   |            |               |                |              |               |       |          |
 | Creating programs              |      x     |               |                |              |               |       |          |
 | Deleting Programs              |      x     |     x (?)     |                |              |               |       |          |
 | Managing program permissions   |      x     |       x       |                |              |               |       |          |
