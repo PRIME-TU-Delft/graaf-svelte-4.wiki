@@ -11,6 +11,7 @@ The following are the current roles and their permissions. Fields with a questio
 | Managing assigned courses      |      x     |       x       |        x       |      (?)     |               |       |          |
 | Viewing program admins/editors |      x     |       x       |        x       |       x      |       x       | x (?) |          |
 | Viewing program courses        |      x     |       x       |        x       |       x      |       x       |   x   |    (?)   |
+| Viewing program attributes     |      x     |       x       |        x       |       x      |       x       |   x   |    (?)   |
 | **Courses**                    |            |               |                |              |               |       |          |
 | Creating courses               |      x     |       x       |        x       |              |               |       |          |
 | Deleting courses               |      x     |       x       |        x       |      (?)     |               |       |          |
