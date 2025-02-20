@@ -8,7 +8,7 @@ The following are the current roles and their permissions. Fields with a questio
 | Deleting Programs              |      x     |     x (?)     |                |              |               |       |          |
 | Managing program permissions   |      x     |       x       |                |              |               |       |          |
 | Managing program attributes    |      x     |       x       |                |              |               |       |          |
-| Managing assigned courses      |      x     |       x       |        x       |      (?)     |               |       |          |
+| Managing assigned courses      |      x     |       x       |       (?)      |      (?)     |               |       |          |
 | Viewing program admins/editors |      x     |       x       |        x       |       x      |       x       | x (?) |          |
 | Viewing program courses        |      x     |       x       |        x       |       x      |       x       |   x   |    (?)   |
 | Viewing program attributes     |      x     |       x       |        x       |       x      |       x       |   x   |    (?)   |
