@@ -1,3 +1,6 @@
+## **DEPRECATED**
+**will change after migrating to svelte 5**
+
 The state of the application is managed by several objects. Some of which are client- and some serverside. We will cover each variation, how they interact with eachother, and what methods they implement. First we will look at a birdseye view of the application.
 
 In short, `Program` coordinators can create and assign `Courses` to their Program. They can invite `Users` to contribute to those courses. Those contributors in turn can create and edit `Graphs`. A Graph consits of:
